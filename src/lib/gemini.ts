@@ -54,7 +54,7 @@ export async function analizarBoleto(imageFile: File): Promise<any> {
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
-      const model = genAI.getGenerativeModel({ model: "gemini-3.8-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-4.hydrogen" });
       const imagePart = await fileToGenerativePart(imageFile);
 
       const result = await model.generateContent([PROMPT, imagePart]);
